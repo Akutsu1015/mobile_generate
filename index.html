@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Générateur de numéros de téléphone et d'adresses email aléatoires">
+    <meta name="keywords" content="générateur, téléphone, email, aléatoire">
+    <title>Générateur de Numéros & Emails</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Générateur de Numéros & Emails</h1>
+            <p class="subtitle">Générez des numéros de téléphone et des adresses email aléatoires</p>
+        </header>
+
+        <main>
+            <!-- Section Générateur de Téléphone -->
+            <section class="generator-section" id="phone-section">
+                <div class="section-header">
+                    <h2>Générateur de Numéro de Téléphone</h2>
+                </div>
+
+                <div class="controls">
+                    <div class="form-group">
+                        <label for="phone-country">Pays:</label>
+                        <select id="phone-country" class="input-field">
+                            <option value="FR">France (+33)</option>
+                            <option value="US">États-Unis (+1)</option>
+                            <option value="UK">Royaume-Uni (+44)</option>
+                            <option value="DE">Allemagne (+49)</option>
+                            <option value="ES">Espagne (+34)</option>
+                            <option value="IT">Italie (+39)</option>
+                            <option value="CA">Canada (+1)</option>
+                            <option value="BE">Belgique (+32)</option>
+                            <option value="CH">Suisse (+41)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone-format">Format:</label>
+                        <select id="phone-format" class="input-field">
+                            <option value="international">International</option>
+                            <option value="national">National</option>
+                            <option value="plain">Sans séparateur</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone-count">Nombre:</label>
+                        <input type="number" id="phone-count" class="input-field" min="1" max="50" value="1">
+                    </div>
+                </div>
+
+                <button id="generate-phone-btn" class="btn btn-primary">Générer Numéro(s)</button>
+
+                <div class="output-container">
+                    <div class="output-header">
+                        <h3>Résultats:</h3>
+                        <button id="copy-phone-btn" class="btn btn-secondary">Copier Tout</button>
+                    </div>
+                    <div id="phone-output" class="output-box"></div>
+                </div>
+            </section>
+
+            <!-- Section Générateur d'Email -->
+            <section class="generator-section" id="email-section">
+                <div class="section-header">
+                    <h2>Générateur d'Adresse Email</h2>
+                </div>
+
+                <div class="controls">
+                    <div class="form-group">
+                        <label for="email-domain">Domaine:</label>
+                        <select id="email-domain" class="input-field">
+                            <option value="gmail.com">gmail.com</option>
+                            <option value="yahoo.com">yahoo.com</option>
+                            <option value="outlook.com">outlook.com</option>
+                            <option value="hotmail.com">hotmail.com</option>
+                            <option value="example.com">example.com</option>
+                            <option value="test.com">test.com</option>
+                            <option value="mail.com">mail.com</option>
+                            <option value="custom">Personnalisé</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="custom-domain-group" style="display: none;">
+                        <label for="custom-domain">Domaine personnalisé:</label>
+                        <input type="text" id="custom-domain" class="input-field" placeholder="example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email-style">Style:</label>
+                        <select id="email-style" class="input-field">
+                            <option value="random">Aléatoire</option>
+                            <option value="name">Nom réaliste</option>
+                            <option value="numeric">Numérique</option>
+                            <option value="mixed">Mixte</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email-count">Nombre:</label>
+                        <input type="number" id="email-count" class="input-field" min="1" max="50" value="1">
+                    </div>
+                </div>
+
+                <button id="generate-email-btn" class="btn btn-primary">Générer Email(s)</button>
+
+                <div class="output-container">
+                    <div class="output-header">
+                        <h3>Résultats:</h3>
+                        <button id="copy-email-btn" class="btn btn-secondary">Copier Tout</button>
+                    </div>
+                    <div id="email-output" class="output-box"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Générateur de Numéros & Emails. Tous droits réservés.</p>
+            <p class="disclaimer">Les numéros et emails générés sont aléatoires et à usage de test uniquement.</p>
+        </footer>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="src/js/utils.js"></script>
+    <script src="src/js/phoneGenerator.js"></script>
+    <script src="src/js/emailGenerator.js"></script>
+    <script src="src/js/app.js"></script>
+</body>
+</html>
